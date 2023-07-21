@@ -1,7 +1,6 @@
 package tinycc.implementation;
 
 import tinycc.diagnostic.Diagnostic;
-import tinycc.implementation.expression.Expression;
 import tinycc.parser.ASTFactory;
 import tinycc.parser.Lexer;
 import tinycc.parser.Parser;
@@ -19,7 +18,6 @@ import tinycc.mipsasmgen.MipsAsmGen;
 public class Compiler {
 
 	Diagnostic diagnostic;
-	private Expression programAST;
 
 	/**
 	 * Initializes the compiler class with the given diagnostic module
@@ -63,9 +61,9 @@ public class Compiler {
 	 *          invoked only once in each instance of the compiler class.
 	 */
 	public void checkSemantics() {
-		Diagnostic diagnostic;
-		ASTFactory ASTImp=new ASTImp();		
+		throw new UnsupportedOperationException("TODO: implement this");
 	}
+
 	/**
 	 * Performs optimizations on the input program.
 	 *
