@@ -22,21 +22,4 @@ public class basetype extends Type{
         return "Type_" +typename;
     }
     
-    @Override
-    public boolean isInt()
-    {
-        return typename==TokenKind.INT || typename==TokenKind.CHAR;
-    }
-
-    @Override
-    public boolean isPointerType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isPointerType'");
-    }
-
-    @Override
-    public boolean isChar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isChar'");
-    }
 }

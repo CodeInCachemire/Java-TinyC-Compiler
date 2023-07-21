@@ -16,20 +16,5 @@ public abstract class Type {
 	 */
 	@Override
 	public abstract String toString();
-	
-	public abstract boolean isInt();
-	public abstract boolean isPointerType();
-	public abstract boolean isChar();
-	
-
-	public boolean isCompleteType() {
-        return isChar() || isInt() || isPointerType();
-    }
-
-	public boolean isLValue() {
-        // By default, most types are not L-values
-        return false;
-    }
-
 
 }
