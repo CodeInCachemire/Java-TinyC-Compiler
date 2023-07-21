@@ -2,9 +2,9 @@ package tinycc.implementation.expression;
 
 import java.util.List;
 
-import prog2.tests.pub.ast.FunctionCallTests;
+import tinycc.diagnostic.Diagnostic;
+import tinycc.implementation.type.Type;
 import tinycc.parser.Token;
-import tinycc.parser.TokenKind;
 
 public class Functioncall extends Expression {
 
@@ -30,40 +30,27 @@ public class Functioncall extends Expression {
         return token;
     }
 
-/*   @Override
+    @Override
     public String toString() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("Call[");
-    sb.append(callee.toString());
-    if (!arguments.isEmpty()) {
-        sb.append(", ");
-        for (int i = 0; i < arguments.size(); i++) {
-            sb.append(arguments.get(i).toString());
-            if (i < arguments.size() - 1) {
-                sb.append(", ");
+        String result = "Call[" + callee.toString();
+        if (!arguments.isEmpty()) {
+            result += ", ";
+            for (int i = 0; i < arguments.size(); i++) {
+                result += arguments.get(i).toString();
+                if (i < arguments.size() - 1) {
+                    result += ", ";
+                }
             }
         }
+        result += "]";
+        return result;
     }
-    sb.append("]");
-    return sb.toString();
 
-}*/
-
-@Override
-public String toString() {
-    String result = "Call[" + callee.toString();
-    if (!arguments.isEmpty()) {
-        result += ", ";
-        for (int i = 0; i < arguments.size(); i++) {
-            result += arguments.get(i).toString();
-            if (i < arguments.size() - 1) {
-                result += ", ";
-            }
-        }
+    @Override
+    public Type checkType(Diagnostic diagnostic) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'checkType'");
     }
-    result += "]";
-    return result;
-}
 
 
     

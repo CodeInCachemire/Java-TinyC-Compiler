@@ -29,6 +29,18 @@ public class FunctionType extends Type {
         string += "]";
         return string;
     }
+
+    public boolean isInt() {
+        return false;
+    }
+
+    public boolean isPointerType() {
+        return false;
+    }
+
+    public boolean isChar() {
+        return false;
+    }
     
     
 }
