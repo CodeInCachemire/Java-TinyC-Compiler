@@ -20,9 +20,10 @@ import tinycc.implementation.statement.ReturnStatement;
 import tinycc.implementation.statement.Statement;
 import tinycc.implementation.statement.WhileStatement;
 import tinycc.implementation.type.FunctionType;
+import tinycc.implementation.type.IntegerType;
 import tinycc.implementation.type.PointerType;
 import tinycc.implementation.type.Type;
-import tinycc.implementation.type.basetype;
+import tinycc.implementation.type.VoidType;
 import tinycc.parser.ASTFactory;
 import tinycc.parser.Token;
 import tinycc.parser.TokenKind;
@@ -73,7 +74,13 @@ public class ASTImp implements ASTFactory{
 
     @Override
     public Type createBaseType(TokenKind kind) {
-        return new basetype(kind);
+        if(kind==TokenKind.INT || kind==TokenKind.CHAR)
+            return new IntegerType(kind);
+        else if(kind==TokenKind.VOID){
+            return new VoidType(kind);
+        }else{
+            throw new IllegalArgumentException("Non usable type", null);
+        }
     }
 
     @Override

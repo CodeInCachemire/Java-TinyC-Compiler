@@ -1,11 +1,20 @@
 package tinycc.implementation.type;
 
-public class PointerType extends Type{
+import tinycc.diagnostic.Diagnostic;
+import tinycc.diagnostic.Locatable;
+
+public class PointerType extends ScalarType{
 
     private Type typebase;
+    private Locatable location;
+    Diagnostic diagnostic;
 
     public PointerType(Type chickennuggets)
-    {
+    {   
+        if(chickennuggets instanceof FunctionType)
+        {
+            diagnostic.printError(location, "Something else has been passed instead of void");
+        }
         this.typebase=chickennuggets;
     }
 
