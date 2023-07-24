@@ -1,5 +1,7 @@
 package tinycc.implementation.type;
 
+import java.util.List;
+
 /**
  * The main type class (see project description)
  *
@@ -16,6 +18,11 @@ public abstract class Type {
 	 */
 	@Override
 	public abstract String toString();
+	public abstract boolean isCompletetype();
+	public abstract Type getPointerType();
+	public abstract boolean isVoidPointer();
+	public abstract boolean isIdenticalTo(Type otherType);
+	public abstract List<Type> getParameters();
 
 }
 

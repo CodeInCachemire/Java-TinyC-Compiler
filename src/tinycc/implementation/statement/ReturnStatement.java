@@ -1,7 +1,9 @@
 package tinycc.implementation.statement;
 
+import tinycc.diagnostic.Diagnostic;
 import tinycc.diagnostic.Locatable;
 import tinycc.implementation.expression.Expression;
+import tinycc.implementation.type.Type;
 
 public class ReturnStatement extends Statement {
     private final Locatable loc;
@@ -28,4 +30,29 @@ public class ReturnStatement extends Statement {
             return "Return[]";
         }
     }
+
+
+
+    
+    public Type gettype(Diagnostic diagnostic, FunctionDefinition functionDefinition) {
+        // Get the return type of the enclosing function directly from the provided FunctionDefinition
+        Type enclosingFunctionReturnType = functionDefinition.getfunctionType();
+
+        // Check if the function has a return expression (if the return type is not void)
+        if (enclosingFunctionReturnType.isCompletetype() && expression == null) {
+            diagnostic.printError(loc, "Return statement requires an expression for non-void function");
+            return null;
+        }
+
+        if (expression != null) {
+            Type returnType = expression.gettype(diagnostic);
+            if (returnType != null && !(enclosingFunctionReturnType.isIdenticalTo(returnType))) {
+                diagnostic.printError(loc,"Return type mismatch. Expected: " + enclosingFunctionReturnType.toString() + ", Found: " + returnType.toString());
+                return null;
+            }
+        }
+        
+        return enclosingFunctionReturnType;
+    }
+ 
 }

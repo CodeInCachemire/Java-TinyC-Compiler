@@ -2,6 +2,8 @@ package tinycc.implementation.type;
 
 
 
+import java.util.List;
+
 import tinycc.diagnostic.Diagnostic;
 import tinycc.diagnostic.Locatable;
 import tinycc.parser.TokenKind;
@@ -12,15 +14,9 @@ import tinycc.parser.TokenKind;
 public class VoidType extends ObjectType {
 
     private TokenKind typename;
-    Diagnostic diagnostic;
-    Locatable location;
 
     public VoidType(TokenKind hippityhoppity)
     {
-        if(hippityhoppity!=TokenKind.VOID)
-        {
-            diagnostic.printError(location, "Something else has been passed instead of void");
-        }
         this.typename=hippityhoppity;
     }
 
@@ -33,6 +29,35 @@ public class VoidType extends ObjectType {
     @Override
     public String toString() {
         return "Type_" +typename;
+    }
+
+    @Override
+    public boolean isCompletetype() {
+        return false;
+    }
+
+    @Override
+    public Type getPointerType() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getPointerType'");
+    }
+
+    @Override
+    public boolean isVoidPointer() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isVoidPointer'");
+    }
+
+    @Override
+    public boolean isIdenticalTo(Type otherType) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isIdenticalTo'");
+    }
+
+    @Override
+    public List<Type> getParameters() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getParameters'");
     }
 }
 

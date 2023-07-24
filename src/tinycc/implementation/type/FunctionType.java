@@ -14,7 +14,8 @@ public class FunctionType extends Type {
     public Type getReturnType() {
         return returnTipe;
     }
-
+    
+    @Override
     public List<Type> getParameters() {
         return parameters;
     }
@@ -28,6 +29,28 @@ public class FunctionType extends Type {
         }
         string += "]";
         return string;
+    }
+
+    @Override
+    public boolean isCompletetype() {
+        return false;
+    }
+
+    @Override
+    public Type getPointerType() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getPointerType'");
+    }
+
+    @Override
+    public boolean isVoidPointer() {
+        return false;
+    }
+
+    @Override
+    public boolean isIdenticalTo(Type otherType) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'isIdenticalTo'");
     }
     
     

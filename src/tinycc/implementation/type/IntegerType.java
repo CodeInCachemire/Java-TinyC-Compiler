@@ -1,9 +1,7 @@
 package tinycc.implementation.type;
 
+import java.util.List;
 
-
-import tinycc.diagnostic.Diagnostic;
-import tinycc.diagnostic.Locatable;
 import tinycc.parser.TokenKind;
 
 /**
@@ -12,26 +10,47 @@ import tinycc.parser.TokenKind;
 public class IntegerType extends ScalarType {
 
     private TokenKind kind;
-    Diagnostic diagnostic;
-    Locatable location;
 
     public IntegerType(TokenKind hippityhoppity)
     {
-        if(hippityhoppity!=TokenKind.INT && hippityhoppity!=TokenKind.CHAR )
-        {
-            diagnostic.printError(location, "Something else has been passed instead of char/int");
-        }
         this.kind=hippityhoppity;
     }
 
-    public TokenKind getthetypename(){
+    public TokenKind getKind(){
         return kind;
     }
 
-    
-
     @Override
     public String toString() {
-        return (kind == TokenKind.CHAR) ? "Char_" : "Int_";
+        return (kind == TokenKind.CHAR) ? "Type_char" : "Type_int";
     }
+
+    @Override
+    public boolean isCompletetype() {
+        return true;
+    }
+
+    @Override
+    public Type getPointerType() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getPointerType'");
+    }
+
+    @Override
+    public boolean isVoidPointer() {
+        return false;
+    }
+
+    @Override
+    public boolean isIdenticalTo(Type otherType) {
+        // IntegerType is identical to itself, not to other types
+        return this== otherType;
+    }
+
+    @Override
+    public List<Type> getParameters() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getParameters'");
+    }
+
 }
