@@ -9,10 +9,10 @@ public class DeclarationStatement extends Statement {
     private Token name;
     private Expression init;
 
-    public DeclarationStatement(Type type, Token name, Expression expression) {
+    public DeclarationStatement(Type type, Token name, Expression init) {
         this.type = type;
         this.name = name;
-        this.init = expression;
+        this.init = init;
     }
 
     public Type getType() {

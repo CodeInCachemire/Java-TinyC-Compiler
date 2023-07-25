@@ -1,10 +1,5 @@
 package tinycc.implementation.expression;
 
-import org.hamcrest.DiagnosingMatcher;
-
-import tinycc.diagnostic.Diagnostic;
-import tinycc.implementation.type.Type;
-
 /**
  * The main expression class (see project description)
  *
@@ -21,6 +16,5 @@ public abstract class Expression {
 	 */
 	@Override
 	public abstract String toString();
-	public abstract Type gettype(Diagnostic diagnostic);
 
 }

@@ -1,9 +1,6 @@
 package tinycc.implementation;
 
 import tinycc.diagnostic.Diagnostic;
-import tinycc.implementation.ExternalDeclaration.GlobalVariable;
-import tinycc.implementation.scope.Scope;
-import tinycc.implementation.statement.FunctionDefinition;
 import tinycc.parser.ASTFactory;
 import tinycc.parser.Lexer;
 import tinycc.parser.Parser;
@@ -64,14 +61,8 @@ public class Compiler {
 	 *          invoked only once in each instance of the compiler class.
 	 */
 	public void checkSemantics() {
-		ASTFactory ast=getASTFactory();
-        Scope globalScope = new Scope(null); // Global scope with no parent scope
-		
-        // Traverse the AST and perform complete type checking
-        ast.checkSemantics(diagnostic, globalScope);
+		throw new UnsupportedOperationException("TODO: implement this");
 	}
-
-	
 
 	/**
 	 * Performs optimizations on the input program.

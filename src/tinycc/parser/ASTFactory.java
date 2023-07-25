@@ -2,12 +2,11 @@ package tinycc.parser;
 
 import java.util.List;
 
-import tinycc.diagnostic.Diagnostic;
 import tinycc.diagnostic.Locatable;
 import tinycc.implementation.expression.Expression;
 import tinycc.implementation.statement.Statement;
 import tinycc.implementation.type.Type;
-import tinycc.implementation.scope.Scope;
+
 /**
  * The abstract-syntax-tree factory to create AST nodes.
  */
@@ -337,5 +336,4 @@ public interface ASTFactory {
 	 * @param body           The body of the function.
 	 */
 	public void createFunctionDefinition(Type type, Token name, List<Token> parameterNames, Statement body);
-	public void checkSemantics(Diagnostic diagnostic, Scope currentScope);
 }

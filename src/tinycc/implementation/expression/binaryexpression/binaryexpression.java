@@ -1,10 +1,7 @@
 package tinycc.implementation.expression.binaryexpression;
 
-import tinycc.diagnostic.Diagnostic;
 import tinycc.implementation.expression.Expression;
-import tinycc.implementation.type.Type;
 import tinycc.parser.Token;
-import tinycc.parser.TokenKind;
 
 public class binaryexpression extends Expression{
     private Expression leftOperand;
@@ -35,59 +32,7 @@ public class binaryexpression extends Expression{
     public String toString() {
         return "Binary_" + operator.toString() + "[" + leftOperand.toString() + "," + rightOperand.toString() + "]";
     }
-
-    @Override
-    public Type gettype(Diagnostic diagnostic) 
-    {
-        if(operator.getKind() == TokenKind.SLASH)
-        {
-            return new divormulexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-        }
-        else if(operator.getKind() == TokenKind.PLUS)
-        {
-            return new addexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-        }
-        else if(operator.getKind() == TokenKind.MINUS){
-            return new subexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-        }
-        else if (operator.getKind() == TokenKind.EQUAL_EQUAL){
-            return new equalnotequalexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-        }
-        else if(operator.getKind()== TokenKind.BANG_EQUAL){
-            return new equalnotequalexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-        }
-        else if(operator.getKind()== TokenKind.GREATER_EQUAL){
-            return new allgreaterthanlessthan(leftOperand, rightOperand, operator).gettype(diagnostic);
-        
-            } else if(operator.getKind()== TokenKind.LESS_EQUAL){
-            
-            return new allgreaterthanlessthan(leftOperand, rightOperand, operator).gettype(diagnostic);
-
-            }  else if(operator.getKind()== TokenKind.GREATER){
-            
-            return new allgreaterthanlessthan(leftOperand, rightOperand, operator).gettype(diagnostic);
-            }
-
-            else if(operator.getKind()== TokenKind.LESS){
-            
-            return new allgreaterthanlessthan(leftOperand, rightOperand, operator).gettype(diagnostic);
-            
-        }else if(operator.getKind()== TokenKind.EQUAL){
-            
-            return new assignexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-            
-        }else if(operator.getKind()== TokenKind.ASTERISK){
-            
-            return new divormulexpression(leftOperand, rightOperand, operator).gettype(diagnostic);
-            
-        }
-        else {
-            diagnostic.printError(operator, "Something else has been passed instead of void");
-            return null;
-        }
-    }
-
-
+    
 
     
 }

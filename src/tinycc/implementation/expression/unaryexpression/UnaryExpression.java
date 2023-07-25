@@ -1,8 +1,6 @@
 package tinycc.implementation.expression.unaryexpression;
 
-import tinycc.diagnostic.Diagnostic;
 import tinycc.implementation.expression.Expression;
-import tinycc.implementation.type.Type;
 import tinycc.parser.Token;
 
 public class UnaryExpression extends Expression{
@@ -29,15 +27,10 @@ public class UnaryExpression extends Expression{
         return postfix;
     }
     
+    
     @Override
     public String toString() {
          return "Unary_" + operator + "[" + operand.toString() + "]";
-    }
-
-    @Override
-    public Type gettype(Diagnostic diagnostic) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'gettype'");
     }
 
 }
