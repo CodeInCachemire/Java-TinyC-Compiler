@@ -2,8 +2,10 @@ package tinycc.implementation;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import tinycc.implementation.scope.Scope;
+import tinycc.diagnostic.Diagnostic;
 import tinycc.diagnostic.Locatable;
+import tinycc.implementation.ExternalDeclaration.GlobalVariable;
 import tinycc.implementation.expression.Expression;
 import tinycc.implementation.expression.Functioncall;
 import tinycc.implementation.expression.PrimaryExpression.CharacterConstant;
@@ -15,6 +17,7 @@ import tinycc.implementation.expression.unaryexpression.UnaryExpression;
 import tinycc.implementation.statement.BlockStatement;
 import tinycc.implementation.statement.DeclarationStatement;
 import tinycc.implementation.statement.ExpressionStatement;
+import tinycc.implementation.statement.FunctionDefinition;
 import tinycc.implementation.statement.IfStatement;
 import tinycc.implementation.statement.ReturnStatement;
 import tinycc.implementation.statement.Statement;
@@ -121,68 +124,53 @@ public class ASTImp implements ASTFactory{
                 throw new IllegalArgumentException("Invalid token kind for primary expression: " + kind);
     }
 
-    private List<Statement> translationUnit= new ArrayList<>();
+    private List<Statement> externaldeclaration= new ArrayList<>();
     @Override
     public void createExternalDeclaration(Type type, Token name) {
         GlobalVariable globalVariable = new GlobalVariable(type, name);
-        translationUnit.add(globalVariable);
+        externaldeclaration.add(globalVariable);
+    }
+
+    public List<Statement> getexternaldeclarations(){
+        return externaldeclaration;
     }
 
     @Override
     public void createFunctionDefinition(Type type, Token name, List<Token> parameterNames, Statement body) {
         // Handle the creation of functions
-        Function function = new Function(type, name, parameterNames, body);
+        FunctionDefinition function = new FunctionDefinition(type, name, parameterNames, body);
         
-        translationUnit.add(function);
+        externaldeclaration.add(function);
     }
 
-    //class for representing a global variable
-    private class GlobalVariable extends Statement {
-        private Type type;
-        private Token name;
-
-        public GlobalVariable(Type type, Token name) {
-            this.type = type;
-            this.name = name;
+    
+    /*public void checkSemantics(Diagnostic diagnostic, Scope currentScope) {
+        if (node == null) {
+            return;
         }
 
-        @Override
-        public String toString() {
-            return type.toString() + " " + name.toString() + ";";
+        if (node instanceof FunctionDefinition) {
+            // Add function to the current scope
+            FunctionDefinition function = (FunctionDefinition) node;
+            currentScope.addFunction(function);
+        } else if (node instanceof GlobalVariable) {
+            // Add global variable to the current scope
+            GlobalVariable globalVariable = (GlobalVariable) node;
+            currentScope.addGlobalVariable(globalVariable);
         }
-    }
-
-    // Inner class for representing a function
-    private class Function extends Statement {
-        private Type returnType;
-        private Token name;
-        private List<Token> parameterNames;
-        private Statement body;
-
-        public Function(Type returnType, Token name, List<Token> parameterNames, Statement body) {
-            this.returnType = returnType;
-            this.name = name;
-            this.parameterNames = parameterNames;
-            this.body = body;
-        }
-
-        @Override
-        public String toString() {
-            StringBuilder sb = new StringBuilder();
-            sb.append(returnType.toString()).append(" ")
-                    .append(name.toString()).append("(");
-            if (parameterNames != null && !parameterNames.isEmpty()) {
-                for (int i = 0; i < parameterNames.size(); i++) {
-                    sb.append(parameterNames.get(i).toString());
-                    if (i < parameterNames.size() - 1) {
-                        sb.append(", ");
-                    }
-                }
+    
+        // Recursively check the children nodes of the current node
+        for (Statement child : externaldeclaration) {
+            if (child instanceof BlockStatement) {
+                // Open a new local scope for block statements
+                Scope blockScope = new Scope(currentScope);
+                checkSemantics(child, blockScope);
+            } else {
+                checkSemantics(child, currentScope);
             }
-            sb.append(") ");
-            sb.append(body.toString());
-            return sb.toString();
         }
-    }
+    }*/
+
+
     
 }
